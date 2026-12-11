@@ -2,16 +2,8 @@
 
 import { usePathname } from "next/navigation";
 
-import { ANDROID_URL, IOS_URL } from "@/components/live/hero";
-
-type Platform = "ios" | "android";
-
-function trackDownload(platform: Platform, page: string) {
-  const w = window as unknown as {
-    umami?: { track: (event: string, data?: object) => void };
-  };
-  w.umami?.track("Download Click", { page, platform });
-}
+import { useStoreLinks } from "@/hooks/use-store-links";
+import { ANDROID_URL } from "@/lib/attribution";
 
 // Play Console reads utm_* from `referrer`, so installs show per page.
 // The App Store equivalent (`ct`) also needs the provider token `pt`.
@@ -73,17 +65,20 @@ function PlayMark() {
 
 export function StoreBadges() {
   const pathname = usePathname() ?? "/";
-  const page = pathname === "/" ? "Home Page" : pathname;
+  const links = useStoreLinks(pathname === "/" ? "Home Page" : pathname);
+  // A community QR campaign tags the link when there is one; otherwise tag it with this page.
+  const androidHref =
+    links.android === ANDROID_URL ? playUrl(pathname) : links.android;
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-3">
       <a
-        href={IOS_URL}
+        href={links.ios}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Download Kokio on the App Store"
         className={badgeClass}
-        onClick={() => trackDownload("ios", page)}
+        onClick={() => links.track("ios")}
       >
         <AppStoreMark />
         <span className="flex flex-col leading-tight">
@@ -92,12 +87,12 @@ export function StoreBadges() {
         </span>
       </a>
       <a
-        href={playUrl(pathname)}
+        href={androidHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Get Kokio on the Play Store"
         className={badgeClass}
-        onClick={() => trackDownload("android", page)}
+        onClick={() => links.track("android")}
       >
         <PlayMark />
         <span className="flex flex-col leading-tight">
