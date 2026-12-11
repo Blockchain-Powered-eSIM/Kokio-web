@@ -9,7 +9,6 @@ import { siteGraph } from "@/lib/schema";
 import { JsonLd } from "@/components/json-ld";
 import { NavBar } from "@/components/global/nav-bar";
 import { Footer } from "@/components/global/footer";
-import { Toaster } from "@/components/ui/toaster";
 import { AnnouncementBanner } from "@/components/global/announcement-banner";
 import { AttributionCapture } from "@/components/global/attribution-capture";
 import Script from "next/script";
@@ -74,7 +73,6 @@ export default function RootLayout({
         <NavBar />
         <div className="m-0 flex-1 p-0">{children}</div>
         <Footer />
-        <Toaster />
         <AttributionCapture />
         <Script
           src="https://cloud.umami.is/script.js"

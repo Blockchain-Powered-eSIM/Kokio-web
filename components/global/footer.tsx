@@ -13,6 +13,7 @@ import Instagram from "@/assets/icons/instagram.svg";
 import { INSTAGRAM_URL } from "@/content/gallery";
 import { TWITTER_URL } from "@/config/site";
 import { LIVE_NOTICE } from "@/lib/site-copy";
+import { countryPage } from "@/lib/esim/pages";
 import SignUpButton from "@/components/sign-up-button";
 
 export const socialLinks = [
@@ -51,6 +52,37 @@ const siteLinks = [
   { title: "Privacy Policy", href: "/privacy-policy" },
   { title: "Terms of Service", href: "/terms-of-service" },
 ];
+
+const DESTINATION_SLUGS = [
+  "india",
+  "indonesia",
+  "thailand",
+  "vietnam",
+  "japan",
+  "united-states",
+  "united-kingdom",
+  "france",
+  "singapore",
+  "malaysia",
+];
+
+// A page the quality gate leaves unbuilt is skipped rather than linked to a 404.
+const destinationLinks = [
+  ...DESTINATION_SLUGS.flatMap((slug) => {
+    const page = countryPage(slug);
+    return page ? [{ title: `${page.content.name} eSIM`, href: page.path }] : [];
+  }),
+  { title: "All destinations", href: "/esim" },
+];
+
+const privateEsimLinks = [
+  { title: "No-KYC eSIM", href: "/no-kyc-esim" },
+  { title: "Buy eSIM with crypto", href: "/buy-esim-with-crypto" },
+  { title: "Private travel eSIM", href: "/private-travel-esim" },
+];
+
+const footerNavLinkClass =
+  "inline-flex min-h-11 items-center text-sm font-light text-esim-black-50 underline-offset-2 transition-colors hover:text-cashmere-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cashmere-500 focus-visible:ring-offset-2 focus-visible:ring-offset-esim-black-950";
 
 const Footer = () => {
   return (
@@ -108,11 +140,27 @@ const Footer = () => {
         className="container flex flex-wrap items-center justify-center gap-x-6 gap-y-2 lg:max-w-[1200px]"
       >
         {siteLinks.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className="inline-flex min-h-11 items-center text-sm font-light text-esim-black-50 underline-offset-2 transition-colors hover:text-cashmere-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cashmere-500 focus-visible:ring-offset-2 focus-visible:ring-offset-esim-black-950"
-          >
+          <Link key={link.href} href={link.href} className={footerNavLinkClass}>
+            {link.title}
+          </Link>
+        ))}
+      </nav>
+      <nav
+        aria-label="Destinations"
+        className="container -mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 lg:max-w-[1200px]"
+      >
+        {destinationLinks.map((link) => (
+          <Link key={link.href} href={link.href} className={footerNavLinkClass}>
+            {link.title}
+          </Link>
+        ))}
+      </nav>
+      <nav
+        aria-label="Private eSIM"
+        className="container -mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 lg:max-w-[1200px]"
+      >
+        {privateEsimLinks.map((link) => (
+          <Link key={link.href} href={link.href} className={footerNavLinkClass}>
             {link.title}
           </Link>
         ))}
