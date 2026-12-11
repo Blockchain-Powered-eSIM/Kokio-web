@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import Globe from "@/assets/icons/globe.svg";
 import MapIcon from "@/assets/icons/map.svg";
@@ -38,6 +39,8 @@ export const PRICING = {
   guideNote:
     "The guide shows how the shop works, with example prices that are not current.",
   guideHref: "https://kokio.app/live",
+  destinationsLabel: "Browse plans by destination",
+  destinationsHref: "/esim",
 } as const;
 
 export function Pricing() {
@@ -56,6 +59,12 @@ export function Pricing() {
         </h2>
         <div className="flex max-w-2xl flex-col items-center gap-4">
           <p className="text-lg font-light">{PRICING.lead}</p>
+          <Link
+            href={PRICING.destinationsHref}
+            className="inline-flex min-h-11 items-center rounded-sm text-lg font-semibold text-white underline underline-offset-4 hover:text-cashmere-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#574978]"
+          >
+            {PRICING.destinationsLabel}
+          </Link>
           <p className="text-lg font-light">{PRICING.shapesIntro}</p>
         </div>
         <div className="flex flex-col items-center gap-16 lg:flex-row lg:flex-wrap lg:justify-center">

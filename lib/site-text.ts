@@ -113,6 +113,7 @@ function pricingText(): string[] {
   return [
     `## ${PRICING.title}`,
     PRICING.lead,
+    `[${PRICING.destinationsLabel}](https://kokio.app${PRICING.destinationsHref})`,
     PRICING.shapesIntro,
     PRICING.shapes
       .map((shape) => `- **${shape.name}.** ${shape.line}`)
