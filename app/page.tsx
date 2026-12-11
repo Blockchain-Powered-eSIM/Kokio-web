@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { Faqs } from "@/components/faqs";
 import { Features } from "@/components/features";
@@ -12,8 +13,22 @@ import { RoadMap } from "@/components/road-map";
 import { Setup } from "@/components/setup";
 import { JsonLd } from "@/components/json-ld";
 import { homeGraph } from "@/lib/schema";
+import { shareMetadata } from "@/lib/esim/pages";
+import { META_DESCRIPTION } from "@/lib/site-copy";
 
 import PyramidTransition from "@/assets/transition2.svg";
+
+const TITLE = "Kokio: private travel eSIM, no ID needed";
+
+export const metadata: Metadata = {
+  ...shareMetadata({ path: "/", title: TITLE, description: META_DESCRIPTION }),
+  // Absolute, or the layout template appends "| Kokio" a second time.
+  title: { absolute: TITLE },
+  alternates: {
+    canonical: "/",
+    types: { "text/markdown": "/index.md" },
+  },
+};
 
 export default function Home() {
   return (

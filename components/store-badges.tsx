@@ -1,6 +1,21 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
 import { useStoreLinks } from "@/hooks/use-store-links";
+import { ANDROID_URL } from "@/lib/attribution";
+
+// Play Console reads utm_* from `referrer`, so installs show per page.
+// The App Store equivalent (`ct`) also needs the provider token `pt`.
+function playUrl(pathname: string) {
+  const slug = pathname.split("/").filter(Boolean).join("-") || "home";
+  const referrer = new URLSearchParams({
+    utm_source: "kokio.app",
+    utm_medium: "web",
+    utm_campaign: `web-${slug}`,
+  });
+  return `${ANDROID_URL}&referrer=${encodeURIComponent(referrer.toString())}`;
+}
 
 const badgeClass =
   "inline-flex min-h-12 min-w-[170px] items-center justify-center gap-3 rounded-full bg-outer-space-950 px-6 py-2 text-left text-white ring-offset-background transition-colors hover:bg-outer-space-950/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
@@ -49,7 +64,12 @@ function PlayMark() {
 }
 
 export function StoreBadges() {
-  const links = useStoreLinks("Home Page");
+  const pathname = usePathname() ?? "/";
+  const links = useStoreLinks(pathname === "/" ? "Home Page" : pathname);
+  // A community QR campaign tags the link when there is one; otherwise tag it with this page.
+  const androidHref =
+    links.android === ANDROID_URL ? playUrl(pathname) : links.android;
+
   return (
     <div className="flex flex-wrap items-center justify-center gap-3">
       <a
@@ -67,7 +87,7 @@ export function StoreBadges() {
         </span>
       </a>
       <a
-        href={links.android}
+        href={androidHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Get Kokio on the Play Store"
